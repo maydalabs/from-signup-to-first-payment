@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Mehmet Emin Mayda">
+<meta name="description" content="Compare the cost of a signup with the cost of a merchant’s first credited payment. Try a fictional onboarding experiment and inspect the numbers.">
+<meta name="theme-color" content="#f7f7f4">
+<title>From Signup to First Payment · Mehmet Emin Mayda</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M4 9a8.4 8.4 0 1 1 .5 7M4 4v5h5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="experiment" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v6l-6 9a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-9V3M8 13h8"/></symbol>
+<symbol id="pointer" viewBox="0 0 24 24"><path d="M8 2v3M2 8h3M3.5 3.5l2 2M9 9l4 12 2.4-5.6L21 13Z"/></symbol>
+</defs>
+</svg>
+<main class="wrap">
+  <header>
+    <div class="name"><svg viewBox="0 0 35 35" width="32" height="32" aria-hidden="true"><path fill="#5846e8" d="M1 11 17 2v8L1 19zm0 11L17 13v8L1 30zM20 2l14 8v20l-14-8z"/></svg>Mehmet Emin Mayda</div>
+    <div class="tools"><span class="fake">Fictional data</span><button class="plain top-brief" data-open="brief">Campaign brief <svg class="i"><use href="#arrow"/></svg></button><button data-open="methods" class="btn ghost"><svg class="i"><use href="#book"/></svg>Method &amp; data</button></div>
+  </header>
+  <section class="intro">
+    <div class="eyebrow">Merchant growth <span></span> Bitcoin payments</div>
+    <h1>From signup to <span class="keep">first payment<span class="period">.</span></span></h1>
+    <p>Two campaigns, <b>$2,400 each.</b> Which brought in more merchants who got paid?</p>
+  </section>
+  <noscript>This interactive study needs JavaScript. It works offline.</noscript>
+  <section aria-label="Campaign comparison" class="comparison">
+    <div class="board">
+      <div class="board-head">
+        <div class="legend"><span><i class="dot social"></i>Paid social</span><span><i class="dot creator"></i>Creator referrals</span></div>
+        <div class="days" role="group" aria-label="Time since signup">
+          <button data-day="7">7 days</button><button data-day="14" aria-pressed="true">14 days</button><button data-day="30">30 days</button>
+        </div>
+      </div>
+      <div class="graph" role="group" aria-label="Compare costs by selecting a milestone">
+        <svg id="flow" preserveAspectRatio="none" viewBox="0 0 660 212" aria-hidden="true"></svg>
+        <div class="steps" id="steps"></div>
+      </div>
+      <div class="board-foot"><span><svg class="i"><use href="#pointer"/></svg>Pick a stage to compare costs</span><button type="button" id="countsBtn" class="plain" data-open="counts">View numbers <svg class="i"><use href="#arrow"/></svg></button></div>
+    </div>
+    <aside class="verdict">
+      <svg class="arcs" aria-hidden="true" viewBox="0 0 150 125" id="arcs"></svg>
+      <div id="result" aria-live="polite" aria-atomic="true"></div>
+      <button type="button" id="flip" class="to-stage"><span></span><svg class="i"><use href="#arrow"/></svg></button>
+    </aside>
+  </section>
+  <section id="lab" class="lab" aria-labelledby="question">
+    <div class="lab-copy">
+      <div class="eyebrow"><svg class="i"><use href="#experiment"/></svg>Onboarding experiment</div>
+      <h2 id="question">Can one email close the gap?</h2>
+      <p>After 48 hours, <strong>80</strong> paid social merchants were ready to accept payments, had no payment link and could receive a guide.</p>
+      <p id="baseline"></p>
+      <div class="lab-actions"><button class="btn ink" data-open="preview"><svg class="i"><use href="#mail"/></svg>Preview the email</button><button class="plain" data-open="plan">Test plan <svg class="i"><use href="#arrow"/></svg></button></div>
+    </div>
+    <div class="sim">
+      <div class="flex"><span class="sim-title">What if they got the guide?</span><button class="plain reset" id="reset"><svg class="i"><use href="#back"/></svg>Reset</button></div>
+      <div class="flex range-head"><label for="target" id="label">Merchants paid with the guide</label><strong><output id="targetValue" for="target"></output><span> / 80</span></strong></div>
+      <input type="range" id="target" min="0" max="80" step="1" value="20" aria-describedby="baseline">
+      <div class="ticks"><span>0</span><button class="plain" id="tie">Match creators</button><span>80</span></div>
+      <div aria-live="polite" aria-atomic="true" id="projection"></div>
+    </div>
+  </section>
+  <section class="call" aria-labelledby="decision">
+    <div>
+      <div class="eyebrow">My recommendation · Day 14</div>
+      <h2 id="decision">Test another creator before scaling.</h2>
+      <p>In each channel, 72 merchants made a link. Only 24 social merchants got paid, compared with 48 from creators. Check what happened after link creation before spending more on ads.</p>
+    </div>
+    <button type="button" class="btn ghost" data-open="brief">Read the campaign brief <svg class="i"><use href="#arrow"/></svg></button>
+  </section>
+  <footer><p>Independent work sample by Mehmet Emin Mayda. Built with Codex.<br>All merchants, campaigns and results are fictional. No affiliation with EukaPay.</p><button class="plain" data-open="methods">Sources &amp; assumptions <svg class="i"><use href="#arrow"/></svg></button></footer>
+</main>
+<dialog id="modal" aria-labelledby="modal-title">
+  <div class="dialog-head"><h2 id="modal-title"></h2><button autofocus class="close" aria-label="Close dialog"><svg class="i"><use href="#close"/></svg></button></div>
+  <div id="detail"></div>
+</dialog>
+<script>/* MODEL */</script>
+<script>/* SCRIPT */</script>
+</body>
+</html>
